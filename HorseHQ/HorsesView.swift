@@ -243,12 +243,14 @@ private struct HorsesContentView: View {
                                 Image(systemName: "line.3.horizontal.decrease.circle")
                                     .font(.title3.weight(.semibold))
                                     .frame(width: 36, height: 36)
+                                    .accessibilityLabel("Filter and sort")
                             }
 
                             Button { showAdd = true } label: {
                                 Image(systemName: "plus")
                                     .font(.title3.weight(.bold))
                                     .frame(width: 36, height: 36)
+                                    .accessibilityLabel("Add horse")
                             }
                         }
                         .background(.ultraThinMaterial, in: Capsule())
@@ -266,27 +268,25 @@ private struct HorsesContentView: View {
                 }
                 .overlay {
                     if horses.isEmpty {
-                        ContentUnavailableView("No horses yet",
-                                               systemImage: "hare",
-                                               description: Text("Add your first horse to start tracking care, health, rides, and costs."))
-                            .overlay {
-                                Button("Add Horse") { showAdd = true }
-                                    .buttonStyle(.borderedProminent)
-                                    .padding(.top, 160)
-                            }
+                        ContentUnavailableView {
+                            Label("No horses yet", systemImage: "hare")
+                        } description: {
+                            Text("Add your first horse to start tracking care, health, rides, and costs.")
+                        } actions: {
+                            Button("Add Horse") { showAdd = true }
+                                .buttonStyle(.borderedProminent)
+                        }
                     } else if filteredHorses.isEmpty {
-                        ContentUnavailableView(
-                            "No matching horses",
-                            systemImage: "magnifyingglass",
-                            description: Text(filter == .all ? "Try another search for horse name, barn name, or breed." : "Try a different filter or search for horse name, barn name, or breed.")
-                        )
-                        .overlay {
+                        ContentUnavailableView {
+                            Label("No matching horses", systemImage: "magnifyingglass")
+                        } description: {
+                            Text(filter == .all ? "Try another search for horse name, barn name, or breed." : "Try a different filter or search for horse name, barn name, or breed.")
+                        } actions: {
                             Button(filter == .all ? "Clear Search" : "Reset Filters") {
                                 searchText = ""
                                 filter = .all
                             }
-                                .buttonStyle(.bordered)
-                                .padding(.top, 160)
+                            .buttonStyle(.bordered)
                         }
                     }
                 }
@@ -331,9 +331,10 @@ private struct HorseList: View {
                                         .font(.subheadline.weight(.semibold))
                                         .padding(.horizontal, 14)
                                         .padding(.vertical, 8)
-                                        .background(filter == option ? Color.accentColor.opacity(0.18) : Color.white.opacity(0.10), in: Capsule())
+                                        .background(filter == option ? Color.accentColor.opacity(0.18) : Color.primary.opacity(0.08), in: Capsule())
                                 }
                                 .buttonStyle(.plain)
+                                .accessibilityAddTraits(filter == option ? .isSelected : [])
                             }
                         }
                         .padding(.vertical, 4)

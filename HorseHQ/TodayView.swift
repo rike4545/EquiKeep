@@ -270,13 +270,7 @@ struct TodayView: View {
 
                                     Divider().opacity(0.35)
 
-                                    if #available(iOS 16.0, *) {
-                                        InsightsCharts(rides: rides, expenses: expenses)
-                                    } else {
-                                        Text("Charts require iOS 16 or later.")
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-                                    }
+                                    InsightsCharts(rides: rides, expenses: expenses)
                                 }
                             }
                             .listRowBackground(Color.clear)
@@ -295,60 +289,15 @@ struct TodayView: View {
                     }
 
                     if showEvents && !upcomingLessons.isEmpty {
-                        Section("Lesson schedule (\(horizonDays) days)") {
-                            ForEach(upcomingLessons) { ev in
-                                GlassCardRow {
-                                    VStack(alignment: .leading, spacing: 6) {
-                                        Text(ev.title).font(.headline)
-                                        Text("\(ev.horse?.name ?? "—") • \(ev.type.displayName)")
-                                        .foregroundStyle(.secondary)
-                                        Text(ev.startDate.formatted(date: .abbreviated, time: .shortened))
-                                            .foregroundStyle(.secondary)
-                                        if !ev.location.isEmpty {
-                                            Text(ev.location).foregroundStyle(.secondary)
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                        eventSection("Lesson schedule (\(horizonDays) days)", events: upcomingLessons)
                     }
 
                     if showEvents && !upcomingShows.isEmpty {
-                        Section("Horse shows (\(horizonDays) days)") {
-                            ForEach(upcomingShows) { ev in
-                                GlassCardRow {
-                                    VStack(alignment: .leading, spacing: 6) {
-                                        Text(ev.title).font(.headline)
-                                        Text("\(ev.horse?.name ?? "—") • \(ev.type.displayName)")
-                                        .foregroundStyle(.secondary)
-                                        Text(ev.startDate.formatted(date: .abbreviated, time: .shortened))
-                                            .foregroundStyle(.secondary)
-                                        if !ev.location.isEmpty {
-                                            Text(ev.location).foregroundStyle(.secondary)
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                        eventSection("Horse shows (\(horizonDays) days)", events: upcomingShows)
                     }
 
                     if showEvents && !upcomingOtherEvents.isEmpty {
-                        Section("Other events (\(horizonDays) days)") {
-                            ForEach(upcomingOtherEvents) { ev in
-                                GlassCardRow {
-                                    VStack(alignment: .leading, spacing: 6) {
-                                        Text(ev.title).font(.headline)
-                                        Text("\(ev.horse?.name ?? "—") • \(ev.type.displayName)")
-                                        .foregroundStyle(.secondary)
-                                        Text(ev.startDate.formatted(date: .abbreviated, time: .shortened))
-                                            .foregroundStyle(.secondary)
-                                        if !ev.location.isEmpty {
-                                            Text(ev.location).foregroundStyle(.secondary)
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                        eventSection("Other events (\(horizonDays) days)", events: upcomingOtherEvents)
                     }
 
                     if showDocuments && !expiringDocs.isEmpty {
@@ -411,6 +360,16 @@ struct TodayView: View {
         }
     }
 
+    private func eventSection(_ title: LocalizedStringKey, events: [EventItem]) -> some View {
+        Section(title) {
+            ForEach(events) { ev in
+                GlassCardRow {
+                    EventSummaryRow(event: ev)
+                }
+            }
+        }
+    }
+
     private func metric(_ title: String, _ value: String) -> some View {
         GlassCard(padding: 12) {
             VStack(alignment: .leading, spacing: 6) {
@@ -418,6 +377,7 @@ struct TodayView: View {
                 Text(title).font(.caption).foregroundStyle(.secondary)
             }
         }
+        .accessibilityElement(children: .combine)
     }
 
     private func metric(_ title: String, _ value: Double, format: FloatingPointFormatStyle<Double>.Currency) -> some View {
@@ -427,6 +387,7 @@ struct TodayView: View {
                 Text(title).font(.caption).foregroundStyle(.secondary)
             }
         }
+        .accessibilityElement(children: .combine)
     }
 
     private func markDone(_ item: CareItem) {
@@ -481,6 +442,23 @@ struct TodayView: View {
 
     private func handlePostActionTransition() {
         autoCompleteOnboardingIfNeeded()
+    }
+}
+
+private struct EventSummaryRow: View {
+    let event: EventItem
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(event.title).font(.headline)
+            Text("\(event.horse?.name ?? "—") • \(event.type.displayName)")
+                .foregroundStyle(.secondary)
+            Text(event.startDate.formatted(date: .abbreviated, time: .shortened))
+                .foregroundStyle(.secondary)
+            if !event.location.isEmpty {
+                Text(event.location).foregroundStyle(.secondary)
+            }
+        }
     }
 }
 
@@ -628,7 +606,6 @@ private struct GlassCardRow<Content: View>: View {
     }
 }
 
-@available(iOS 16.0, *)
 private struct InsightsCharts: View {
     let rides: [RideLog]
     let expenses: [Expense]
@@ -691,7 +668,7 @@ private struct InsightsCharts: View {
                             x: .value("Week", p.date, unit: .weekOfYear),
                             y: .value("Rides", p.value)
                         )
-                        .foregroundStyle(Color.white.opacity(0.5))
+                        .foregroundStyle(Color.accentColor.opacity(0.75))
                     }
                 }
                 .chartYAxis {
@@ -706,7 +683,7 @@ private struct InsightsCharts: View {
                             y: .value("Spend", p.value)
                         )
                         .interpolationMethod(.catmullRom)
-                        .foregroundStyle(Color.white.opacity(0.7))
+                        .foregroundStyle(Color.primary.opacity(0.7))
                     }
                 }
                 .chartYAxis {
