@@ -16,19 +16,46 @@ struct HorseDetailView: View {
     @State private var tab: Int = 0
     @State private var showEdit = false
 
+    // Seven tabs do not fit a segmented control on a phone, so they scroll as chips.
+    private struct DetailTab: Identifiable {
+        let id: Int
+        let title: LocalizedStringKey
+    }
+
+    private static let tabs: [DetailTab] = [
+        DetailTab(id: 0, title: "Overview"),
+        DetailTab(id: 1, title: "Care"),
+        DetailTab(id: 2, title: "Health"),
+        DetailTab(id: 3, title: "Rides"),
+        DetailTab(id: 4, title: "Expenses"),
+        DetailTab(id: 5, title: "Docs"),
+        DetailTab(id: 6, title: "Contacts")
+    ]
+
     var body: some View {
         VStack(spacing: 0) {
-            Picker("", selection: $tab) {
-                Text("Overview").tag(0)
-                Text("Care").tag(1)
-                Text("Health").tag(2)
-                Text("Rides").tag(3)
-                Text("Expenses").tag(4)
-                Text("Docs").tag(5)
-                Text("Contacts").tag(6)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(Self.tabs) { item in
+                        Button {
+                            tab = item.id
+                        } label: {
+                            Text(item.title)
+                                .font(.subheadline.weight(.semibold))
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 8)
+                                .background(
+                                    tab == item.id ? Color.accentColor.opacity(0.22) : Color.primary.opacity(0.08),
+                                    in: Capsule()
+                                )
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(tab == item.id ? .isSelected : [])
+                    }
+                }
+                .padding(.horizontal)
+                .padding(.vertical, 10)
             }
-            .pickerStyle(.segmented)
-            .padding()
 
             Group {
                 switch tab {

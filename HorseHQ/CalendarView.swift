@@ -176,9 +176,10 @@ struct CalendarView: View {
                                 .background(.ultraThinMaterial, in: Circle())
                                 .overlay(
                                     Circle()
-                                        .strokeBorder(Color.white.opacity(0.28), lineWidth: 1)
+                                        .strokeBorder(Color.primary.opacity(0.18), lineWidth: 1)
                                 )
                         }
+                        .accessibilityLabel("Add event")
                     }
                 }
                 .sheet(isPresented: $showAdd) {

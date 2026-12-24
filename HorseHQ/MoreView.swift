@@ -1207,6 +1207,7 @@ private struct GoalTrackerView: View {
                 } label: {
                     Image(systemName: "plus")
                 }
+                .accessibilityLabel("Add goal")
             }
         }
         .sheet(isPresented: $showAdd) {
@@ -1816,6 +1817,7 @@ private struct ShowModeView: View {
                 } label: {
                     Image(systemName: "plus")
                 }
+                .accessibilityLabel("Add show")
             }
         }
         .sheet(isPresented: $showAddShow) {
@@ -2087,6 +2089,7 @@ private struct TravelModeView: View {
                 } label: {
                     Image(systemName: "plus")
                 }
+                .accessibilityLabel("Add travel")
             }
         }
         .sheet(isPresented: $showAddTravel) {
@@ -2519,7 +2522,7 @@ private struct NotificationSettingsCard: View {
                 )
             )
         case .secondary:
-            return AnyShapeStyle(Color.white.opacity(0.10))
+            return AnyShapeStyle(Color.primary.opacity(0.08))
         }
     }
 
@@ -3404,6 +3407,7 @@ private struct InventoryView: View {
         .navigationTitle("Inventory")
         .toolbar {
             Button { showAdd = true; subtleHaptic() } label: { Image(systemName: "plus") }
+                .accessibilityLabel("Add inventory item")
         }
         .onAppear { load() }
         .sheet(isPresented: $showAdd) {
