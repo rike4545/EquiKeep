@@ -1849,7 +1849,7 @@ private struct BarnShareView: View {
         let expiringDocs = documents.filter { $0.horse?.id == horse.id && ($0.expiryDate ?? .distantFuture) <= soon }
 
         var lines: [String] = []
-        lines.append("HorseHQ Barn Share")
+        lines.append("EquiKeep Barn Share")
         lines.append("Horse: \(horse.name)")
         lines.append("")
         lines.append("Care due (14d): \(dueCare.count)")
@@ -2556,7 +2556,7 @@ private struct AboutCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("HorseHQ")
+            Text("EquiKeep")
                 .font(.headline)
 
             Text(versionString)
@@ -2581,7 +2581,7 @@ private struct AboutCard: View {
     private func copyDiagnostics() {
         #if canImport(UIKit)
         let text = """
-        HorseHQ diagnostics
+        EquiKeep diagnostics
         Version: \(versionString)
         iOS: \(UIDevice.current.systemVersion)
         Device: \(UIDevice.current.model)
@@ -2951,7 +2951,7 @@ private struct ExportCenterView: View {
 
         let data = try encoder().encode(backup)
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("HorseHQ-Backup-\(Int(Date().timeIntervalSince1970)).json")
+            .appendingPathComponent("EquiKeep-Backup-\(Int(Date().timeIntervalSince1970)).json")
 
         // Fixes: Cannot infer contextual base in reference to member 'atomic'
         try data.write(to: url, options: Data.WritingOptions.atomic)
@@ -3195,7 +3195,7 @@ private struct ExportCenterView: View {
         lines.append("Generated: \(Date().formatted(date: .abbreviated, time: .shortened))")
 
         return try HQPDF.makePDF(
-            filename: "HorseHQ-VetSummary-\(horse.name.replacingOccurrences(of: " ", with: "_"))",
+            filename: "EquiKeep-VetSummary-\(horse.name.replacingOccurrences(of: " ", with: "_"))",
             title: "Vet Summary",
             lines: lines
         )
@@ -3306,7 +3306,7 @@ private struct EmergencyCardView: View {
         ].filter { !$0.isEmpty }
 
         return try HQPDF.makePDF(
-            filename: "HorseHQ-EmergencyCard",
+            filename: "EquiKeep-EmergencyCard",
             title: "Emergency Card",
             lines: lines
         )

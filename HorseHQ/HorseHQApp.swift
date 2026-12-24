@@ -57,7 +57,7 @@ struct HorseHQApp: App {
             // Fall back to in-memory mode so the app can still open.
             let memoryOnlyConfig = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
             if let memoryContainer = try? ModelContainer(for: schema, configurations: [memoryOnlyConfig]) {
-                print("HorseHQ warning: persistent store unavailable, using in-memory fallback. Root error: \(error)")
+                print("EquiKeep warning: persistent store unavailable, using in-memory fallback. Root error: \(error)")
                 return ContainerBootstrap(container: memoryContainer, usingInMemoryFallback: true)
             }
 
@@ -111,7 +111,7 @@ struct HorseHQApp: App {
                 .alert("Using temporary data mode", isPresented: $showRecoveryModeNotice) {
                     Button("OK", role: .cancel) {}
                 } message: {
-                    Text("HorseHQ started with in-memory storage because your saved data could not be opened. You can keep using the app this session and restore from your latest backup in Trunk.")
+                    Text("EquiKeep started with in-memory storage because your saved data could not be opened. You can keep using the app this session and restore from your latest backup in Trunk.")
                 }
                 .task {
                     guard !didScheduleLaunchTasks else { return }

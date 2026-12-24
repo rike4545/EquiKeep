@@ -38,7 +38,7 @@ actor NotificationManager {
         let id = "test-\(UUID().uuidString)"
         let rawFire = Date().addingTimeInterval(5)
         let fire = adjustedForQuietHours(rawFire)
-        let title = NSLocalizedString("HorseHQ reminder test", comment: "Notification test title")
+        let title = NSLocalizedString("EquiKeep reminder test", comment: "Notification test title")
         let body = NSLocalizedString("Notifications are working.", comment: "Notification test body")
         await schedule(id: id, title: title, body: body, fireAt: fire)
     }
