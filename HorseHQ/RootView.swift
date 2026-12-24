@@ -53,7 +53,7 @@ struct RootView: View {
                             .tag(tab)
                     }
                     .listStyle(.sidebar)
-                    .navigationTitle(Text("HorseHQ"))
+                    .navigationTitle(Text("EquiKeep"))
                 } detail: {
                     detailView(for: selection ?? .today)
                         .safeAreaInset(edge: .bottom) {

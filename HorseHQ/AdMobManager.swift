@@ -7,7 +7,7 @@ enum AdMobConfig {
     static let testBannerAdUnitID = "ca-app-pub-3940256099942544/2435281174"
 }
 
-/// HorseHQ shows one kind of ad: the banner.
+/// EquiKeep shows one kind of ad: the banner.
 @MainActor
 final class AdMobManager {
     static let shared = AdMobManager()

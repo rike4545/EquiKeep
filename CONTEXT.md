@@ -1,10 +1,10 @@
 # CONTEXT
 
-Short working state for the next session (person or AI). Read this first (there is no README yet; `CLAUDE.md` has the standing rules).
+Short working state for the next session (person or AI). Read this first (`README.md` gives the overview; `CLAUDE.md` has the standing rules).
 Keep it under ~40 lines. Update it at the end of every working session. This repo is public: keep this file technical — no credentials, business plans or private notes.
 
 ## Current focus
-- App Store name is "EquiKeep: Horse Care"; the repo and code still say HorseHQ.
+- App Store name is "EquiKeep: Horse Care". The GitHub repo is rike4545/EquiKeep and in-app text says EquiKeep. The Xcode project, targets, module, folders and bundle ID `Me.HorseHQ` still say HorseHQ on purpose.
 
 ## Decisions locked
 - Banner ads only, fixed 320x50 (PR #16).
@@ -31,4 +31,4 @@ Expected: `** BUILD SUCCEEDED **` and `** TEST SUCCEEDED **`. UI tests are not p
 ## Pick up here
 Decide the EquiKeep rebrand PRs (#1, #2).
 
-_Last updated: 2026-12-06_
+_Last updated: 2026-12-24_

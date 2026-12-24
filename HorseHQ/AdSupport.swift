@@ -6,7 +6,7 @@ import SwiftUI
 /// Per-app values for the support prompts. `removeAdsProductID` must match the
 /// non-consumable product created in App Store Connect.
 enum AdSupportConfig {
-    static let appName = "HorseHQ"
+    static let appName = "EquiKeep"
     static let removeAdsProductID = "Me.HorseHQ.removeads"
     /// True when ad removal is a subscription rather than a one-time purchase.
     static let removalIsSubscription = false

@@ -1,4 +1,4 @@
-# HorseHQ / EquiKeep — instructions for AI assistants
+# EquiKeep: Horse Care — instructions for AI assistants
 
 1. Read `CONTEXT.md` before starting. It holds the current focus, locked decisions and the
    build/test commands.
