@@ -4,7 +4,7 @@ import GoogleMobileAds
 enum AdMobConfig {
     static let appID = "ca-app-pub-9917450718827221~6111286505"
     static let bannerAdUnitID = "ca-app-pub-9917450718827221/1334328896"
-    static let testBannerAdUnitID = "ca-app-pub-3940256099942544/2435281174"
+    static let testBannerAdUnitID = "ca-app-pub-3940256099942544/2934735716"
 }
 
 /// HorseHQ shows one kind of ad: the banner.
