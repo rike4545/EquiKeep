@@ -278,6 +278,16 @@ struct TodayView: View {
                         }
                     }
 
+                    if sessionManager.isBannerEligible && NativeAdStore.shared.isReady("today") {
+                        Section {
+                            GlassCard {
+                                NativeAdCard(slot: "today", drawsBackground: false)
+                            }
+                            .listRowBackground(Color.clear)
+                            .listRowSeparator(.hidden)
+                        }
+                    }
+
                     if showCareDue && !dueCare.isEmpty {
                         Section("Care due (\(horizonDays) days)") {
                             ForEach(dueCare) { item in
@@ -334,6 +344,7 @@ struct TodayView: View {
                     }
                 }
                 .magicalListStyle()
+                .claimsNativeAd("today", when: sessionManager.isBannerEligible)
                 .navigationTitle("Planner")
                 .task {
                     await NotificationManager.shared.requestAuthorizationIfNeeded()

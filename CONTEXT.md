@@ -7,7 +7,8 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 - App Store name is "EquiKeep: Horse Care"; the repo and code still say HorseHQ.
 
 ## Decisions locked
-- Banner ads only, fixed 320x50 (PR #16).
+- Native ads are back alongside the 320x50 banner (owner decision, December 30, 2026). They load right after consent, a card shows only once its ad is ready, and an unused ad is replaced after 55 minutes (`NativeAds.swift`).
+- Banners stay fixed at 320x50 (PR #16).
 - Never described as free (PR #14).
 - App asks for tracking permission (PR #12); Google SKAdNetwork IDs added (PR #8).
 
