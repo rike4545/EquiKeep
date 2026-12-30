@@ -8,19 +8,22 @@ struct HorseSuppliesAffiliateRow: View {
     var body: some View {
         Link(destination: AffiliateResources.horseSuppliesURL) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Horse supplies (affiliate)")
+                Text("Paid link")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Text("Horse supplies")
                     .font(.headline)
                     .foregroundStyle(.primary)
                 Text("Tack, grooming, barn, and training gear picks.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                Text("Opening this supports the app at no added cost to you.")
+                Text("As an Amazon Associate I earn from qualifying purchases.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Open horse supplies affiliate link")
+        .accessibilityLabel("Paid link. Horse supplies. As an Amazon Associate I earn from qualifying purchases.")
     }
 }

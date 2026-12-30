@@ -16,7 +16,7 @@ struct AdBannerView: View {
                 Image(systemName: "megaphone.fill")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(theme.accent)
-                Text("Ad Sponsor:")
+                Text("Advertisement")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Spacer()
@@ -46,7 +46,7 @@ struct AdBannerView: View {
                 )
         )
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Ad Sponsor")
+        .accessibilityLabel("Advertisement")
     }
 
     private var cardFill: AnyShapeStyle {
