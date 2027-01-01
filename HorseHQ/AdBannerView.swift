@@ -16,7 +16,7 @@ struct AdBannerView: View {
                 Image(systemName: "megaphone.fill")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(theme.accent)
-                Text("Ad Sponsor:")
+                Text("Advertisement")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Spacer()
@@ -46,7 +46,7 @@ struct AdBannerView: View {
                 )
         )
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Ad Sponsor")
+        .accessibilityLabel("Advertisement")
     }
 
     private var cardFill: AnyShapeStyle {
@@ -71,7 +71,8 @@ private struct AdBannerRepresentable: UIViewRepresentable {
     }
 
     func updateUIView(_ uiView: BannerView, context: Context) {
-        uiView.adSize = adSize
+        // The size is set once, in makeUIView. Setting it again during layout
+        // doubled the banner to 640x100, so larger ads came back and were cut off.
         uiView.rootViewController = rootViewController()
     }
 

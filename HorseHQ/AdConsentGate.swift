@@ -14,7 +14,11 @@ final class AdConsentGate {
     static let shared = AdConsentGate()
 
     /// True once consent allows ad requests and the SDK has started.
-    private(set) var canRequestAds = false
+    private(set) var canRequestAds = false {
+        didSet {
+            if canRequestAds { NativeAdStore.shared.preload() }
+        }
+    }
 
     /// True where UMP requires a privacy-options entry point (EEA, UK).
     private(set) var privacyOptionsRequired = false
